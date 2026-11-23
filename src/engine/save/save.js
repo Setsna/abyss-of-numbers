@@ -1,10 +1,10 @@
 // Spielstand (Architektur 6.3). Deutsche Feldnamen sind gewollt (Abgleich mit den anderen Plattformen).
 // Kein Name, kein Freitext, kein Code im Stand.
-import { generateMap } from '../dungeon/map.js?v=6737eab0';
-import { createRiddle } from '../dungeon/riddle.js?v=6737eab0';
-import { curriculumOf, stageById } from '../math/ladders/index.js?v=6737eab0';
-import { validateStatistics } from '../progression/statistics.js?v=6737eab0';
-import { validateMission } from '../progression/mission.js?v=6737eab0';
+import { generateMap } from '../dungeon/map.js?v=fc3ad5f8';
+import { createRiddle } from '../dungeon/riddle.js?v=fc3ad5f8';
+import { curriculumOf, stageById } from '../math/ladders/index.js?v=fc3ad5f8';
+import { validateStatistics } from '../progression/statistics.js?v=fc3ad5f8';
+import { validateMission } from '../progression/mission.js?v=fc3ad5f8';
 
 // Version 2 (Phase 5, Etappe 2): lauf.laden für den Händler; neue Seekarte.
 // Version 3 (Phase 5, Etappe 7): ausruestung { besitz, angelegt }.

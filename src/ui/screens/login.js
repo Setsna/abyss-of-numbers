@@ -2,7 +2,7 @@
 // Aufbau wie der Titel (Riff im Hintergrund), darauf ein Papierkasten mit Eingabefeld.
 // busy: „Einen Moment …“ statt Eingabe (z. B. während der Aufkleber-Code geprüft wird).
 // Rückgabe: { fail(text), ready(text) } zum Melden eines Fehlers bzw. zum Freigeben der Eingabe.
-import { renderAsset } from '../assets.js?v=6737eab0';
+import { renderAsset } from '../assets.js?v=fc3ad5f8';
 
 export function mountLogin(root, { t, hint = '', busy = false, onSubmit }) {
   root.innerHTML = `
@@ -20,13 +20,14 @@ export function mountLogin(root, { t, hint = '', busy = false, onSubmit }) {
         <p class="login-info" id="login-info"></p>
       </form>
     </section>
-    <a class="title-adult login-privacy" href="datenschutz.html"></a>
+    <nav class="login-legal"><a class="title-adult login-imprint" href="impressum.html"></a><a class="title-adult login-privacy" href="datenschutz.html"></a></nav>
   </main>`;
   root.querySelector('[data-ref=bg]').append(renderAsset('area.reef', ''));
   root.querySelector('.title-word').textContent = t('title.name');
   root.querySelector('.login-label').textContent = t('login.ask');
   root.querySelector('.login-info').textContent = t('login.info');
   root.querySelector('.login-privacy').textContent = t('login.privacy');
+  root.querySelector('.login-imprint').textContent = t('login.imprint');
   const form = root.querySelector('.login-box');
   const input = root.querySelector('.login-code');
   const hintEl = root.querySelector('.login-hint');
@@ -74,13 +75,14 @@ export function mountClosed(root, { t, text, onLogout }) {
         <button class="btn btn-go closed-logout" type="button"></button>
       </section>
     </section>
-    <a class="title-adult login-privacy" href="datenschutz.html"></a>
+    <nav class="login-legal"><a class="title-adult login-imprint" href="impressum.html"></a><a class="title-adult login-privacy" href="datenschutz.html"></a></nav>
   </main>`;
   root.querySelector('[data-ref=bg]').append(renderAsset('area.reef', ''));
   root.querySelector('.title-word').textContent = t('title.name');
   root.querySelector('.closed-title span').textContent = titel;
   root.querySelector('.closed-text').textContent = rest;
   root.querySelector('.login-privacy').textContent = t('login.privacy');
+  root.querySelector('.login-imprint').textContent = t('login.imprint');
   const out = root.querySelector('.closed-logout');
   out.textContent = t('login.logout');
   out.addEventListener('click', () => { out.disabled = true; onLogout(); });

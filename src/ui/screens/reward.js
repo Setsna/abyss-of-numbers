@@ -1,11 +1,11 @@
 // Beute nach einem Sieg (Plan Etappe 5, Schritt 6): Erfahrung, Perlen, ggf. neue Stufe,
 // eine von drei Karten oder „Keine Karte“, darunter bis zu 5 Übungsaufgaben mit Lösung.
 // Keine Quote, keine Zeit, kein Vergleich (A7).
-import { wayText } from '../text.js?v=6737eab0';
-import { ICON } from '../icons.js?v=6737eab0';
-import { renderCard } from '../components/card.js?v=6737eab0';
-import { renderAsset } from '../assets.js?v=6737eab0';
-import { addWorld } from '../components/world.js?v=6737eab0';
+import { wayText } from '../text.js?v=fc3ad5f8';
+import { ICON } from '../icons.js?v=fc3ad5f8';
+import { renderCard } from '../components/card.js?v=fc3ad5f8';
+import { renderAsset } from '../assets.js?v=fc3ad5f8';
+import { addWorld } from '../components/world.js?v=fc3ad5f8';
 
 export function mountReward(root, { config, t, reward, onPick, levels = {}, areaId = null }) {
   root.innerHTML = `

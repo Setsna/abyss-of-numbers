@@ -2,22 +2,22 @@
 // Jede Aufgabe kommt aus einer Leiterstufe (config/curricula/class<N>.json → ladders); der Kampf
 // reicht die Stufen des Aufgabenplans als spec.stages herein. Formate: solve (Rechnung lösen),
 // pickTrue, pickFalse, dazu die Formate unter formats/.
-import { mistakesFor, pickChoices, commonRound } from './mistakes.js?v=6737eab0';
-import { LADDERS, FORMAT_LADDER } from './ladders/index.js?v=6737eab0';
-import { calcPlace } from './places.js?v=6737eab0';
-import { formatExpression, formatEquation } from './format.js?v=6737eab0';
-import { wayFor } from './ways.js?v=6737eab0';
-import { placeCorrect, MAX_TRIES } from './formats/common.js?v=6737eab0';
-import * as numberLine from './formats/number-line.js?v=6737eab0';
-import * as sequence from './formats/sequence.js?v=6737eab0';
-import * as complement from './formats/complement.js?v=6737eab0';
-import * as chain from './formats/chain.js?v=6737eab0';
-import * as wall from './formats/wall.js?v=6737eab0';
-import * as match from './formats/match.js?v=6737eab0';
-import * as twoStep from './formats/two-step.js?v=6737eab0';
-import * as pointBeforeLine from './formats/point-before-line.js?v=6737eab0';
-import * as compareTerms from './formats/compare-terms.js?v=6737eab0';
-import * as divisibility from './formats/divisibility.js?v=6737eab0';
+import { mistakesFor, pickChoices, commonRound } from './mistakes.js?v=fc3ad5f8';
+import { LADDERS, FORMAT_LADDER } from './ladders/index.js?v=fc3ad5f8';
+import { calcPlace } from './places.js?v=fc3ad5f8';
+import { formatExpression, formatEquation } from './format.js?v=fc3ad5f8';
+import { wayFor } from './ways.js?v=fc3ad5f8';
+import { placeCorrect, MAX_TRIES } from './formats/common.js?v=fc3ad5f8';
+import * as numberLine from './formats/number-line.js?v=fc3ad5f8';
+import * as sequence from './formats/sequence.js?v=fc3ad5f8';
+import * as complement from './formats/complement.js?v=fc3ad5f8';
+import * as chain from './formats/chain.js?v=fc3ad5f8';
+import * as wall from './formats/wall.js?v=fc3ad5f8';
+import * as match from './formats/match.js?v=fc3ad5f8';
+import * as twoStep from './formats/two-step.js?v=fc3ad5f8';
+import * as pointBeforeLine from './formats/point-before-line.js?v=fc3ad5f8';
+import * as compareTerms from './formats/compare-terms.js?v=fc3ad5f8';
+import * as divisibility from './formats/divisibility.js?v=fc3ad5f8';
 
 const FORMATS = { numberLine, sequence, complement, chain, wall, match, twoStep, pointBeforeLine, compareTerms, divisibility };
 const OPERATIONS = ['add', 'sub', 'mul', 'div'];

@@ -1,9 +1,9 @@
 // Prüft die geladene Konfiguration. Liefert Fehlertexte „Datei: Feld: Problem“;
 // eine leere Liste heißt: alles in Ordnung. Jede Etappe ergänzt ihre Regeln.
-import { CONFIG_FILES } from './files.js?v=6737eab0';
-import { nextSlots } from '../dungeon/map.js?v=6737eab0';
-import { REJECT_REASONS } from '../combat/combat.js?v=6737eab0';
-import { LADDERS, FORMAT_LADDER, FORMAT_KINDS } from '../math/ladders/index.js?v=6737eab0';
+import { CONFIG_FILES } from './files.js?v=fc3ad5f8';
+import { nextSlots } from '../dungeon/map.js?v=fc3ad5f8';
+import { REJECT_REASONS } from '../combat/combat.js?v=fc3ad5f8';
+import { LADDERS, FORMAT_LADDER, FORMAT_KINDS } from '../math/ladders/index.js?v=fc3ad5f8';
 
 function at(obj, path) {
   return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);

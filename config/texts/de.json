@@ -17,6 +17,7 @@
     "who": "Angemeldet: {name}",
     "logout": "Abmelden",
     "privacy": "Datenschutz",
+    "imprint": "Impressum",
     "offline": "Gerade ohne Internet. Dein Stand bleibt auf diesem Gerät und wird später abgeglichen.",
     "failed": "Dein Stand konnte gerade nicht im Internet gespeichert werden. Er bleibt auf diesem Gerät. Bitte sag deiner Lehrkraft Bescheid.",
     "restarted": "Deine Lehrkraft hat Abyss of Numbers neu gestartet. Du fängst von vorn an.",

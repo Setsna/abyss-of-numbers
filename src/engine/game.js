@@ -5,22 +5,22 @@
 // Bildschirme: 'title' | 'grade' | 'heroCreate' | 'base' | 'logbook' | 'map' | 'combat' | 'reward' | 'shop' | 'areaCleared'
 // (dazu 'defeat' und null nur beim Testkampf über startCombat ohne Tauchgang).
 // Ohne Spielstand (save null) entsteht der Stand erst bei createHero.
-import { createRng, deriveSeed } from './rng.js?v=6737eab0';
-import { curriculumOf, planWithoutLearning } from './math/ladders/index.js?v=6737eab0';
-import { wayForKey } from './math/ways.js?v=6737eab0';
-import { stageFor, recordAnswer, isIntroduced, markIntroduced, noteHighest, atTopEverywhere, mixCounts, saveMixCounts } from './learning/learning.js?v=6737eab0';
-import { nextCurrent, answerCode } from './combat/current.js?v=6737eab0';
-import { createCombat, combatDispatch, combatView } from './combat/combat.js?v=6737eab0';
-import { generateMap, addExtraRest } from './dungeon/map.js?v=6737eab0';
-import { createSave } from './save/save.js?v=6737eab0';
-import { maxHp, heroStats, heroName, freePoints, spendPoint as spendHeroPoint, resetPoints as resetHeroPoints, STATS, SLOTS, TALENT_LEVELS } from './hero/hero.js?v=6737eab0';
-import { unlockedCards, grantXp, rollRewardCards, addCardToDeck, deckList, addPractice, countCorrect, cardLevels, cardLevel, toNextLevel } from './progression/progression.js?v=6737eab0';
-import { createShopOffer, removalBlockedReason } from './shop/shop.js?v=6737eab0';
-import { depthPower, rewardFactor, starCount, openDepths, areasToOpen } from './progression/depth.js?v=6737eab0';
-import { rollEvent, optionCost } from './dungeon/events.js?v=6737eab0';
-import { createRiddle } from './dungeon/riddle.js?v=6737eab0';
-import { noteDive, noteDay, noteRun, noteAnswer, noteRescue, dayKey } from './progression/statistics.js?v=6737eab0';
-import { ensureMission, noteMission, missionPracticeEvery } from './progression/mission.js?v=6737eab0';
+import { createRng, deriveSeed } from './rng.js?v=fc3ad5f8';
+import { curriculumOf, planWithoutLearning } from './math/ladders/index.js?v=fc3ad5f8';
+import { wayForKey } from './math/ways.js?v=fc3ad5f8';
+import { stageFor, recordAnswer, isIntroduced, markIntroduced, noteHighest, atTopEverywhere, mixCounts, saveMixCounts } from './learning/learning.js?v=fc3ad5f8';
+import { nextCurrent, answerCode } from './combat/current.js?v=fc3ad5f8';
+import { createCombat, combatDispatch, combatView } from './combat/combat.js?v=fc3ad5f8';
+import { generateMap, addExtraRest } from './dungeon/map.js?v=fc3ad5f8';
+import { createSave } from './save/save.js?v=fc3ad5f8';
+import { maxHp, heroStats, heroName, freePoints, spendPoint as spendHeroPoint, resetPoints as resetHeroPoints, STATS, SLOTS, TALENT_LEVELS } from './hero/hero.js?v=fc3ad5f8';
+import { unlockedCards, grantXp, rollRewardCards, addCardToDeck, deckList, addPractice, countCorrect, cardLevels, cardLevel, toNextLevel } from './progression/progression.js?v=fc3ad5f8';
+import { createShopOffer, removalBlockedReason } from './shop/shop.js?v=fc3ad5f8';
+import { depthPower, rewardFactor, starCount, openDepths, areasToOpen } from './progression/depth.js?v=fc3ad5f8';
+import { rollEvent, optionCost } from './dungeon/events.js?v=fc3ad5f8';
+import { createRiddle } from './dungeon/riddle.js?v=fc3ad5f8';
+import { noteDive, noteDay, noteRun, noteAnswer, noteRescue, dayKey } from './progression/statistics.js?v=fc3ad5f8';
+import { ensureMission, noteMission, missionPracticeEvery } from './progression/mission.js?v=fc3ad5f8';
 
 const reject = (reason) => [{ type: 'rejected', reason }];
 const clone = (o) => JSON.parse(JSON.stringify(o));

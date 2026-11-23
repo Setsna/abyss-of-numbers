@@ -7916,13 +7916,14 @@ function mountLogin(root, { t: t2, hint = "", busy = false, onSubmit }) {
         <p class="login-info" id="login-info"></p>
       </form>
     </section>
-    <a class="title-adult login-privacy" href="datenschutz.html"></a>
+    <nav class="login-legal"><a class="title-adult login-imprint" href="impressum.html"></a><a class="title-adult login-privacy" href="datenschutz.html"></a></nav>
   </main>`;
   root.querySelector("[data-ref=bg]").append(renderAsset("area.reef", ""));
   root.querySelector(".title-word").textContent = t2("title.name");
   root.querySelector(".login-label").textContent = t2("login.ask");
   root.querySelector(".login-info").textContent = t2("login.info");
   root.querySelector(".login-privacy").textContent = t2("login.privacy");
+  root.querySelector(".login-imprint").textContent = t2("login.imprint");
   const form = root.querySelector(".login-box");
   const input = root.querySelector(".login-code");
   const hintEl = root.querySelector(".login-hint");
@@ -7964,13 +7965,14 @@ function mountClosed(root, { t: t2, text: text2, onLogout }) {
         <button class="btn btn-go closed-logout" type="button"></button>
       </section>
     </section>
-    <a class="title-adult login-privacy" href="datenschutz.html"></a>
+    <nav class="login-legal"><a class="title-adult login-imprint" href="impressum.html"></a><a class="title-adult login-privacy" href="datenschutz.html"></a></nav>
   </main>`;
   root.querySelector("[data-ref=bg]").append(renderAsset("area.reef", ""));
   root.querySelector(".title-word").textContent = t2("title.name");
   root.querySelector(".closed-title span").textContent = titel;
   root.querySelector(".closed-text").textContent = rest;
   root.querySelector(".login-privacy").textContent = t2("login.privacy");
+  root.querySelector(".login-imprint").textContent = t2("login.imprint");
   const out = root.querySelector(".closed-logout");
   out.textContent = t2("login.logout");
   out.addEventListener("click", () => {

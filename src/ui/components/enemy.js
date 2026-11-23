@@ -1,7 +1,7 @@
 // Gegner im Szenenpanel: Absicht, Immunität, Bild, Name, Leben, Schutz, Lebensbalken.
-import { ICON, OP_ICON } from '../icons.js?v=6737eab0';
-import { renderAsset } from '../assets.js?v=6737eab0';
-import { OPERATOR_SIGN } from '../../engine/math/format.js?v=6737eab0';
+import { ICON, OP_ICON } from '../icons.js?v=fc3ad5f8';
+import { renderAsset } from '../assets.js?v=fc3ad5f8';
+import { OPERATOR_SIGN } from '../../engine/math/format.js?v=fc3ad5f8';
 
 export function renderEnemy(e, { t, selected }) {
   const name = t(`enemies.${e.typeId}.name`);
