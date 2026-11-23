@@ -274,7 +274,7 @@
     "solve": "Rechne und tippe das Ergebnis an.",
     "pickTrue": "Tippe die richtige Rechnung an.",
     "pickFalse": "Tippe die falsche Rechnung an.",
-    "next": "Schau dir die Lösung an. Dann tippe auf „Weiter“.",
+    "next": "Schau dir die Lösung an. Dann tippe die richtige Antwort an.",
     "noEnergy": "Keine Energie mehr. Tippe auf „Zug beenden“.",
     "discard": "Tippe eine Karte zum Abwerfen an.",
     "cycle": "Tippe {n} Karten zum Abwerfen an.",
@@ -300,7 +300,8 @@
     "freeMistake": "Noch 1 Fehler frei.",
     "freeMistakes": "Noch {n} Fehler frei.",
     "freeNone": "Kein Fehler mehr frei.",
-    "yours": "Deine Antwort:"
+    "yours": "Deine Antwort:",
+    "tapRight": "Tippe die richtige Antwort an."
   },
   "btn": {
     "next": "Weiter",

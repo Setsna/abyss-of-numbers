@@ -234,6 +234,13 @@
 .answer:active { transform: scale(0.97); }
 .answer:disabled { cursor: default; }
 .answer.is-right { background: var(--heal); }
+/* Nach einem Fehler (24.11.2026): die richtige Antwort leuchtet und will angetippt werden */
+.answer.is-tapme:not(:disabled) { box-shadow: 0 0 0 calc(4 * var(--u)) var(--paper), 0 0 0 calc(9 * var(--u)) var(--sun); }
+.answer.is-off { opacity: 0.45; } /* die anderen Antworten treten zurück */
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.is-calm) .answer.is-tapme { animation: tap-me 1.2s ease-in-out infinite; }
+}
+@keyframes tap-me { 50% { transform: scale(1.05); } }
 .answer.is-wrong { background: var(--paper); color: var(--muted); text-decoration: line-through; text-decoration-thickness: calc(3 * var(--u)); }
 .solution .eq { color: var(--ink); }
 .bubble .btn-go { margin-top: calc(14 * var(--u)); }

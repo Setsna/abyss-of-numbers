@@ -7,11 +7,11 @@
 // Mit Konto (Ingo, iPad 19.11.2026) unten links, wer angemeldet ist, und „Abmelden“ mit Rückfrage
 // (account: { name, onLogout } wie auf dem Titel), damit ein anderes Kind sich anmelden kann.
 // Hintergrund: das Bild der Station (place.station), bis es da ist das Bild des Heimatgebiets.
-import { ICON } from '../icons.js?v=fc3ad5f8';
-import { renderAsset, assetUrl } from '../assets.js?v=fc3ad5f8';
-import { homeAreaId, worldLayer } from '../components/world.js?v=fc3ad5f8';
-import { renderCard } from '../components/card.js?v=fc3ad5f8';
-import { isCalm } from '../app.js?v=fc3ad5f8';
+import { ICON } from '../icons.js?v=e7614eb2';
+import { renderAsset, assetUrl } from '../assets.js?v=e7614eb2';
+import { homeAreaId, worldLayer } from '../components/world.js?v=e7614eb2';
+import { renderCard } from '../components/card.js?v=e7614eb2';
+import { isCalm } from '../app.js?v=e7614eb2';
 
 export function mountBase(root, { t, config, game, onDive, onLogbook, onAckNewCards = null, onAckMission = null, onBuy = null, bought = null, account = null, onAdult = null }) {
   const v = game.view();

@@ -1,10 +1,10 @@
 // Händler (Phase 5, Etappe 2; Konzept 10 und 11): drei Karten gegen Perlen, darunter
 // „Eine Karte abgeben“ mit Auswahl aus dem Deck, „Weiter tauchen“. Jeder Tipp sperrt die
 // Knöpfe, bis die Engine geantwortet hat (Doppeltipp, Prüfschwerpunkt 2).
-import { ICON } from '../icons.js?v=fc3ad5f8';
-import { renderAsset } from '../assets.js?v=fc3ad5f8';
-import { renderCard } from '../components/card.js?v=fc3ad5f8';
-import { addWorld } from '../components/world.js?v=fc3ad5f8';
+import { ICON } from '../icons.js?v=e7614eb2';
+import { renderAsset } from '../assets.js?v=e7614eb2';
+import { renderCard } from '../components/card.js?v=e7614eb2';
+import { addWorld } from '../components/world.js?v=e7614eb2';
 
 export function mountShop(root, { t, config, game, onCommand, onLeave }) {
   root.innerHTML = `

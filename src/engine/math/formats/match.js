@@ -3,9 +3,9 @@
 // („7 · 8 = ?“), als Antworten immer alle vier Ergebnisse (D12); schon zugeordnete Ergebnisse
 // zählen als falsch. Drei Schritte, das vierte Paar ergibt sich. Jeder Schritt trägt Leiter und
 // Stufe (für die Lernstufen, Etappe 4).
-import { generateFromStage } from '../generate.js?v=fc3ad5f8';
-import { placeCorrect, MAX_TRIES } from './common.js?v=fc3ad5f8';
-import { formatNumber } from '../format.js?v=fc3ad5f8';
+import { generateFromStage } from '../generate.js?v=e7614eb2';
+import { placeCorrect, MAX_TRIES } from './common.js?v=e7614eb2';
+import { formatNumber } from '../format.js?v=e7614eb2';
 
 const OPS = ['add', 'sub', 'mul', 'div'];
 

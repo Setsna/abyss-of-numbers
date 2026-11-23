@@ -1,18 +1,19 @@
 // Kampf-Bildschirm (Plan Etappe 4). Aufbau und Gestaltung aus dem Prototyp (Phase 3, DESIGN.md);
 // Regeln und Zustand kommen aus dem Spiel (game.js). Die Oberfläche schickt Befehle und spielt Ereignisse ab.
 // onWon/onLost: Knopf im Abschlussbanner (Weiter zur Beute bzw. Zur Station / Noch einmal).
-import { wayText, hintAsk } from '../text.js?v=fc3ad5f8';
-import { combatView } from '../../engine/combat/combat.js?v=fc3ad5f8';
-import { ICON } from '../icons.js?v=fc3ad5f8';
-import { renderAsset, assetUrl } from '../assets.js?v=fc3ad5f8';
-import { poseBox, dashDistance } from '../components/pose.js?v=fc3ad5f8';
-import { playEvents, wait, isCalm, needsSave } from '../app.js?v=fc3ad5f8';
-import { bindKeys } from '../input.js?v=fc3ad5f8';
-import { renderEnemy } from '../components/enemy.js?v=fc3ad5f8';
-import { renderCard, emptySlot } from '../components/card.js?v=fc3ad5f8';
-import { createTaskPanel } from '../components/task-panel.js?v=fc3ad5f8';
-import { startTimerBar } from '../components/timer-bar.js?v=fc3ad5f8';
-import { createTutorial } from '../tutorial.js?v=fc3ad5f8';
+import { wayText, hintAsk } from '../text.js?v=e7614eb2';
+import { combatView } from '../../engine/combat/combat.js?v=e7614eb2';
+import { ICON } from '../icons.js?v=e7614eb2';
+import { renderAsset, assetUrl } from '../assets.js?v=e7614eb2';
+import { poseBox, dashDistance } from '../components/pose.js?v=e7614eb2';
+import { playEvents, wait, isCalm, needsSave } from '../app.js?v=e7614eb2';
+import { bindKeys } from '../input.js?v=e7614eb2';
+import { renderEnemy } from '../components/enemy.js?v=e7614eb2';
+import { renderCard, emptySlot } from '../components/card.js?v=e7614eb2';
+import { createTaskPanel } from '../components/task-panel.js?v=e7614eb2';
+import { solutionTapIndex } from '../components/solution-tap.js?v=e7614eb2';
+import { startTimerBar } from '../components/timer-bar.js?v=e7614eb2';
+import { createTutorial } from '../tutorial.js?v=e7614eb2';
 
 const STAGE_HTML = `
 <main class="stage">
@@ -649,7 +650,7 @@ export function mountCombat(root, { config, t, game, audio, onWon, onLost, tutor
     const fmt = task.stepFormat ?? task.format;
     const k = judged.chosen;
     const chosen = judged.outcome === 'wrong' && k >= 0 && fmt !== 'numberLine' && fmt !== 'wall' ? task.choices?.[k] ?? null : null;
-    panel.showSolution(ask, judged.solutionText, wayText(t, judged.way), chosen);
+    panel.showSolution(ask, judged.solutionText, wayText(t, judged.way), chosen, solutionTapIndex(task));
   }
 
   async function next() {

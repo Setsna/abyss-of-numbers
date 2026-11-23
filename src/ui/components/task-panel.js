@@ -4,8 +4,9 @@
 // (Frage oben, `task.display` als große Zeile).
 // Seit Etappe 4 mehrschrittig (Kette, Mauer, Zuordnen): Punkte zeigen den Fortschritt, nach einem
 // freien Fehlversuch bleibt der falsche Knopf gesperrt und ein Satz nennt die übrigen Versuche.
-import { renderNumberLine } from './number-line.js?v=fc3ad5f8';
-import { renderNumberWall } from './number-wall.js?v=fc3ad5f8';
+import { renderNumberLine } from './number-line.js?v=e7614eb2';
+import { renderNumberWall } from './number-wall.js?v=e7614eb2';
+// Seit 24.11.2026: nach einem Fehler bleibt die richtige Antwort stehen und muss angetippt werden (solution-tap.js)
 
 const BUBBLE_HTML = `
   <div class="timer" data-ref="timer" aria-hidden="true"><i></i><i></i><i></i><b data-ref="fill"></b></div>
@@ -25,6 +26,7 @@ export function createTaskPanel(bubble, { t, onAnswer, onNext }) {
   let buttons = [];
   let locked = true;
   let current = null; // offene Aufgabe
+  let tapIndex = null; // nach einem Fehler: Knopf, den das Kind antippen muss, um weiterzugehen (sonst null)
 
   // „Weiter“ erscheint dort, wo eben die Antworten waren: erst nach NEXT_GUARD_MS annehmen, sonst
   // überspringt ein Doppeltipp die Erklärung (Phase 7a, erneute Impeccable-Kritik)
@@ -134,6 +136,7 @@ export function createTaskPanel(bubble, { t, onAnswer, onNext }) {
 
     open(task, { progress = null, label = '', note = null } = {}) {
       current = task;
+      tapIndex = null;
       progressLabel = label;
       ref.way.hidden = true;
       ref.yours.hidden = true;
@@ -169,6 +172,13 @@ export function createTaskPanel(bubble, { t, onAnswer, onNext }) {
         b.innerHTML = `<span></span><span class="key">${k + 1}</span>`;
         b.firstChild.textContent = label;
         b.addEventListener('click', () => {
+          if (tapIndex !== null) { // Lösung steht: nur die richtige Antwort führt weiter, nicht schon im ersten Moment
+            if (k !== tapIndex || performance.now() - solutionAt < ANSWER_GUARD_MS) return;
+            tapIndex = null;
+            b.classList.remove('is-tapme');
+            onNext();
+            return;
+          }
           if (locked || !answerReady()) return;
           locked = true; // Doppeltipp: nur der erste zählt
           buttons.forEach((x) => { x.disabled = true; });
@@ -196,6 +206,7 @@ export function createTaskPanel(bubble, { t, onAnswer, onNext }) {
     },
 
     choose(k) {
+      if (tapIndex !== null) { if (k === tapIndex) buttons[k].click(); return true; }
       if (locked || !buttons[k] || !answerReady()) return false;
       buttons[k].click();
       return true;
@@ -206,7 +217,8 @@ export function createTaskPanel(bubble, { t, onAnswer, onNext }) {
 
     // wayText: Rechenweg unter der Rechnung (Phase 6b, Regelwerk 8.1) oder null.
     // chosenText: die getippte Antwort, klein und durchgestrichen unter der Lösung (Phase 7a, D47), oder null
-    showSolution(askText, solutionText, wayText = null, chosenText = null) {
+    // tap: Index der richtigen Antwort, die das Kind antippen muss (statt „Weiter“), oder null für „Weiter“
+    showSolution(askText, solutionText, wayText = null, chosenText = null, tap = null) {
       bubble.classList.add('solution');
       ref.ask.textContent = askText;
       ref.eq.hidden = false;
@@ -219,15 +231,27 @@ export function createTaskPanel(bubble, { t, onAnswer, onNext }) {
         ref.yours.replaceChildren(`${t('ask.yours')} `, struck);
       }
       ref.yours.hidden = !chosenText;
-      ref.answers.hidden = true;
+      tapIndex = tap !== null && buttons[tap] ? tap : null;
+      ref.answers.hidden = tapIndex === null;
       ref.timer.hidden = true;
       // Zahlenstrahl und Mauer bleiben stehen, die richtige Stelle wird mit der Zahl gezeigt
       if ((current?.stepFormat ?? current?.format) === 'numberLine') ref.line.replaceChildren(renderNumberLine(current, { solution: true }));
       if (current?.format === 'wall') ref.line.replaceChildren(renderNumberWall(current, { solution: true, all: Boolean(current.solveAll), t }));
       ref.note.hidden = true;
+      solutionAt = performance.now();
+      if (tapIndex !== null) {
+        // Antworten bleiben stehen, nur die richtige ist aktiv und leuchtet; ein Satz sagt, was zu tun ist
+        buttons.forEach((x, i) => { x.disabled = i !== tapIndex; x.classList.toggle('is-off', i !== tapIndex && !x.classList.contains('is-wrong')); });
+        buttons[tapIndex].classList.add('is-right', 'is-tapme');
+        ref.note.textContent = t('ask.tapRight');
+        ref.note.hidden = false;
+        ref.next.hidden = true;
+        fitEq();
+        buttons[tapIndex].focus({ preventScroll: true });
+        return;
+      }
       ref.next.textContent = t('btn.next');
       ref.next.hidden = false;
-      solutionAt = performance.now();
       fitEq();
       ref.next.focus({ preventScroll: true });
     },
@@ -238,10 +262,16 @@ export function createTaskPanel(bubble, { t, onAnswer, onNext }) {
 
     nextVisible: () => !ref.next.hidden,
     // Liefert false, wenn „Weiter“ nicht sichtbar ist: Dann bleibt die Eingabetaste beim fokussierten Knopf.
-    pressNext() { if (ref.next.hidden || bubble.hidden) return false; if (nextReady()) ref.next.click(); return true; },
+    pressNext() {
+      if (tapIndex !== null && !bubble.hidden) return true; // Eingabetaste ersetzt das Antippen nicht
+      if (ref.next.hidden || bubble.hidden) return false;
+      if (nextReady()) ref.next.click();
+      return true;
+    },
 
     close() {
       locked = true;
+      tapIndex = null;
       bubble.hidden = true;
       ref.next.hidden = true;
     },

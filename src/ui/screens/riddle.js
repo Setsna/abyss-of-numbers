@@ -4,11 +4,11 @@
 // zeigt das Spiel die ganze Lösung mit Rechenweg und einen Knopf zum Weitertauchen.
 // Nach der Impeccable-Durchsicht (20.11.2026): Das Schloss zeigt je Schritt ein Rad, das nach einem
 // richtigen Stein grün einrastet; der Satz oben steht als Sprechblase wie im Ereignisraum.
-import { worldLayer } from '../components/world.js?v=fc3ad5f8';
-import { createTaskPanel } from '../components/task-panel.js?v=fc3ad5f8';
-import { renderAsset } from '../assets.js?v=fc3ad5f8';
-import { wayText, hintAsk } from '../text.js?v=fc3ad5f8';
-import { formatNumber } from '../../engine/math/format.js?v=fc3ad5f8';
+import { worldLayer } from '../components/world.js?v=e7614eb2';
+import { createTaskPanel } from '../components/task-panel.js?v=e7614eb2';
+import { renderAsset } from '../assets.js?v=e7614eb2';
+import { wayText, hintAsk } from '../text.js?v=e7614eb2';
+import { formatNumber } from '../../engine/math/format.js?v=e7614eb2';
 
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 

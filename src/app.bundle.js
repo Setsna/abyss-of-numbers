@@ -5649,6 +5649,7 @@ function createTaskPanel(bubble, { t: t2, onAnswer, onNext }) {
   let buttons = [];
   let locked = true;
   let current2 = null;
+  let tapIndex = null;
   const NEXT_GUARD_MS = 700;
   let solutionAt = 0;
   const nextReady = () => !ref.next.hidden && performance.now() - solutionAt >= NEXT_GUARD_MS;
@@ -5745,6 +5746,7 @@ function createTaskPanel(bubble, { t: t2, onAnswer, onNext }) {
     timerFill: ref.fill,
     open(task, { progress = null, label = "", note = null } = {}) {
       current2 = task;
+      tapIndex = null;
       progressLabel = label;
       ref.way.hidden = true;
       ref.yours.hidden = true;
@@ -5783,6 +5785,13 @@ function createTaskPanel(bubble, { t: t2, onAnswer, onNext }) {
         b.innerHTML = `<span></span><span class="key">${k + 1}</span>`;
         b.firstChild.textContent = label2;
         b.addEventListener("click", () => {
+          if (tapIndex !== null) {
+            if (k !== tapIndex || performance.now() - solutionAt < ANSWER_GUARD_MS) return;
+            tapIndex = null;
+            b.classList.remove("is-tapme");
+            onNext();
+            return;
+          }
           if (locked || !answerReady()) return;
           locked = true;
           buttons.forEach((x) => {
@@ -5816,6 +5825,10 @@ function createTaskPanel(bubble, { t: t2, onAnswer, onNext }) {
       });
     },
     choose(k) {
+      if (tapIndex !== null) {
+        if (k === tapIndex) buttons[k].click();
+        return true;
+      }
       if (locked || !buttons[k] || !answerReady()) return false;
       buttons[k].click();
       return true;
@@ -5828,7 +5841,8 @@ function createTaskPanel(bubble, { t: t2, onAnswer, onNext }) {
     },
     // wayText: Rechenweg unter der Rechnung (Phase 6b, Regelwerk 8.1) oder null.
     // chosenText: die getippte Antwort, klein und durchgestrichen unter der Lösung (Phase 7a, D47), oder null
-    showSolution(askText, solutionText, wayText2 = null, chosenText = null) {
+    // tap: Index der richtigen Antwort, die das Kind antippen muss (statt „Weiter“), oder null für „Weiter“
+    showSolution(askText, solutionText, wayText2 = null, chosenText = null, tap = null) {
       bubble.classList.add("solution");
       ref.ask.textContent = askText;
       ref.eq.hidden = false;
@@ -5841,14 +5855,28 @@ function createTaskPanel(bubble, { t: t2, onAnswer, onNext }) {
         ref.yours.replaceChildren(`${t2("ask.yours")} `, struck);
       }
       ref.yours.hidden = !chosenText;
-      ref.answers.hidden = true;
+      tapIndex = tap !== null && buttons[tap] ? tap : null;
+      ref.answers.hidden = tapIndex === null;
       ref.timer.hidden = true;
       if ((current2?.stepFormat ?? current2?.format) === "numberLine") ref.line.replaceChildren(renderNumberLine(current2, { solution: true }));
       if (current2?.format === "wall") ref.line.replaceChildren(renderNumberWall(current2, { solution: true, all: Boolean(current2.solveAll), t: t2 }));
       ref.note.hidden = true;
+      solutionAt = performance.now();
+      if (tapIndex !== null) {
+        buttons.forEach((x, i) => {
+          x.disabled = i !== tapIndex;
+          x.classList.toggle("is-off", i !== tapIndex && !x.classList.contains("is-wrong"));
+        });
+        buttons[tapIndex].classList.add("is-right", "is-tapme");
+        ref.note.textContent = t2("ask.tapRight");
+        ref.note.hidden = false;
+        ref.next.hidden = true;
+        fitEq();
+        buttons[tapIndex].focus({ preventScroll: true });
+        return;
+      }
       ref.next.textContent = t2("btn.next");
       ref.next.hidden = false;
-      solutionAt = performance.now();
       fitEq();
       ref.next.focus({ preventScroll: true });
     },
@@ -5864,12 +5892,14 @@ function createTaskPanel(bubble, { t: t2, onAnswer, onNext }) {
     nextVisible: () => !ref.next.hidden,
     // Liefert false, wenn „Weiter“ nicht sichtbar ist: Dann bleibt die Eingabetaste beim fokussierten Knopf.
     pressNext() {
+      if (tapIndex !== null && !bubble.hidden) return true;
       if (ref.next.hidden || bubble.hidden) return false;
       if (nextReady()) ref.next.click();
       return true;
     },
     close() {
       locked = true;
+      tapIndex = null;
       bubble.hidden = true;
       ref.next.hidden = true;
     },
@@ -5877,6 +5907,14 @@ function createTaskPanel(bubble, { t: t2, onAnswer, onNext }) {
       window.removeEventListener("resize", refit);
     }
   };
+}
+
+// src/ui/components/solution-tap.js
+function solutionTapIndex(task) {
+  const k = task?.correctIndex;
+  if (!Array.isArray(task?.choices) || !Number.isInteger(k) || k < 0 || k >= task.choices.length) return null;
+  if (task.usedChoices?.includes(k) || task.wrongChoices?.includes(k)) return null;
+  return k;
 }
 
 // src/ui/timer.js
@@ -6588,7 +6626,7 @@ function mountCombat(root, { config, t: t2, game, audio, onWon, onLost, tutorial
     const fmt = task.stepFormat ?? task.format;
     const k = judged.chosen;
     const chosen = judged.outcome === "wrong" && k >= 0 && fmt !== "numberLine" && fmt !== "wall" ? task.choices?.[k] ?? null : null;
-    panel.showSolution(ask, judged.solutionText, wayText(t2, judged.way), chosen);
+    panel.showSolution(ask, judged.solutionText, wayText(t2, judged.way), chosen, solutionTapIndex(task));
   }
   async function next() {
     if (combat.phase === "rescue" && !busy) {

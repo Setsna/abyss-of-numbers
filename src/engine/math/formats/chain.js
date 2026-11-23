@@ -5,11 +5,11 @@
 // sonst gibt es kein Malglied (D13: kein 18 · 3).
 // Falsche Antworten je Glied: die Fehlertypen der Rechenart (linkMistakes je Rechenart).
 // Jedes Glied ist ein Schritt mit vier Antworten.
-import { formatEquation, formatExpression } from '../format.js?v=fc3ad5f8';
-import { mistakesFor, pickChoices, commonRound } from '../mistakes.js?v=fc3ad5f8';
-import { calcPlace } from '../places.js?v=fc3ad5f8';
-import { MAX_TRIES } from './common.js?v=fc3ad5f8';
-import { wayFor } from '../ways.js?v=fc3ad5f8';
+import { formatEquation, formatExpression } from '../format.js?v=e7614eb2';
+import { mistakesFor, pickChoices, commonRound } from '../mistakes.js?v=e7614eb2';
+import { calcPlace } from '../places.js?v=e7614eb2';
+import { MAX_TRIES } from './common.js?v=e7614eb2';
+import { wayFor } from '../ways.js?v=e7614eb2';
 
 const drawRange = (r, rng) => r.min + (r.step ?? 1) * rng.nextInt(0, Math.floor((r.max - r.min) / (r.step ?? 1)));
 

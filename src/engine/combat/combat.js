@@ -1,15 +1,15 @@
 // Kampf-Engine (Konzept 7, Architektur 6.2). Die Oberfläche schickt Befehle,
 // die Engine ändert den Zustand und liefert Ereignisse. Kein Browser, keine Uhr.
-import { createRng, deriveSeed } from '../rng.js?v=fc3ad5f8';
-import { generateTask, generateFromStage, taskFromNumbers, taskKey } from '../math/generate.js?v=fc3ad5f8';
-import { LADDERS, FORMAT_LADDER, curriculumOf, planWithoutLearning, stageAt, stageById } from '../math/ladders/index.js?v=fc3ad5f8';
-import { chooseSource } from '../learning/learning.js?v=fc3ad5f8';
-import { crossPlace } from '../math/places.js?v=fc3ad5f8';
-import { neighborWay } from '../math/ways.js?v=fc3ad5f8';
-import { createPiles, drawTo, drawCount, moveToDiscard, moveToExhausted } from '../cards/piles.js?v=fc3ad5f8';
-import { intentFor, advancePattern } from '../enemies/intents.js?v=fc3ad5f8';
-import { judgeTempo, applyMultiplier, timeLimitFor } from './tempo.js?v=fc3ad5f8';
-import { cardEffect } from '../cards/effect.js?v=fc3ad5f8';
+import { createRng, deriveSeed } from '../rng.js?v=e7614eb2';
+import { generateTask, generateFromStage, taskFromNumbers, taskKey } from '../math/generate.js?v=e7614eb2';
+import { LADDERS, FORMAT_LADDER, curriculumOf, planWithoutLearning, stageAt, stageById } from '../math/ladders/index.js?v=e7614eb2';
+import { chooseSource } from '../learning/learning.js?v=e7614eb2';
+import { crossPlace } from '../math/places.js?v=e7614eb2';
+import { neighborWay } from '../math/ways.js?v=e7614eb2';
+import { createPiles, drawTo, drawCount, moveToDiscard, moveToExhausted } from '../cards/piles.js?v=e7614eb2';
+import { intentFor, advancePattern } from '../enemies/intents.js?v=e7614eb2';
+import { judgeTempo, applyMultiplier, timeLimitFor } from './tempo.js?v=e7614eb2';
+import { cardEffect } from '../cards/effect.js?v=e7614eb2';
 
 // Alle Gründe, aus denen ein Befehl abgelehnt wird (jeder hat einen Text reject.<grund>).
 export const REJECT_REASONS = ['phase', 'card', 'target', 'energy', 'immune', 'shielded', 'noImmunity', 'cycleCount', 'discards', 'command'];

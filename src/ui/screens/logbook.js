@@ -3,11 +3,11 @@
 //   Deck: alle Karten mit Anzahl
 //   Regeln: sechs kurze Sätze mit Bild
 //   Übungsliste: Aufgaben mit Lösung, ohne Zähler (A7)
-import { wayText } from '../text.js?v=fc3ad5f8';
-import { ICON } from '../icons.js?v=fc3ad5f8';
-import { renderAsset } from '../assets.js?v=fc3ad5f8';
-import { renderCard } from '../components/card.js?v=fc3ad5f8';
-import { addWorld, homeAreaId, worldLayer } from '../components/world.js?v=fc3ad5f8';
+import { wayText } from '../text.js?v=e7614eb2';
+import { ICON } from '../icons.js?v=e7614eb2';
+import { renderAsset } from '../assets.js?v=e7614eb2';
+import { renderCard } from '../components/card.js?v=e7614eb2';
+import { addWorld, homeAreaId, worldLayer } from '../components/world.js?v=e7614eb2';
 
 const PAGES = ['hero', 'talents', 'deck', 'collection', 'gear', 'rules', 'practice']; // talents, collection: Phase 9
 const SLOTS = ['kopf', 'koerper', 'hand'];

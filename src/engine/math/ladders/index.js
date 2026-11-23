@@ -1,9 +1,9 @@
 // Leitern des Regelwerks (Phase 6b). Jede Leiter: drawStage(stage, rng) → { a, b, result }.
 // Stufen und Fenster stehen in config/curricula/class<N>.json unter ladders und windows.
-import * as add from './add.js?v=fc3ad5f8';
-import * as sub from './sub.js?v=fc3ad5f8';
-import * as mul from './mul.js?v=fc3ad5f8';
-import * as div from './div.js?v=fc3ad5f8';
+import * as add from './add.js?v=e7614eb2';
+import * as sub from './sub.js?v=e7614eb2';
+import * as mul from './mul.js?v=e7614eb2';
+import * as div from './div.js?v=e7614eb2';
 
 export const LADDERS = { add, sub, mul, div };
 

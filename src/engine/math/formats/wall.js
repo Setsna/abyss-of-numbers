@@ -7,10 +7,10 @@
 // Muster, Einheit der Grundsteine (1 oder 10), Grenzen der Grundsteine und Spitze stehen in der Stufe.
 // Falsche Antworten je Stein: F-WALL-a an der Rechenstelle um 1 daneben (± Einheit),
 // F-WALL-b addiert statt subtrahiert, F-WALL-c die Zahl eines der beiden bekannten Steine.
-import { formatEquation } from '../format.js?v=fc3ad5f8';
-import { drawUntil } from './common.js?v=fc3ad5f8';
-import { pickChoices, commonRound } from '../mistakes.js?v=fc3ad5f8';
-import { wayFor } from '../ways.js?v=fc3ad5f8';
+import { formatEquation } from '../format.js?v=e7614eb2';
+import { drawUntil } from './common.js?v=e7614eb2';
+import { pickChoices, commonRound } from '../mistakes.js?v=e7614eb2';
+import { wayFor } from '../ways.js?v=e7614eb2';
 
 // Wie jeder Stein aus anderen folgt: [Zelle, Rechenart, Zelle x, Zelle y] mit Ergebnis = x op y.
 const HOW = {
