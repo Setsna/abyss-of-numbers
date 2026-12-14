@@ -1,5 +1,5 @@
 // Leiter Plus (Regelwerk 5.1, 6.1). Zugarten in plus-minus.js.
-import { makeLadder } from './plus-minus.js?v=e7614eb2';
+import { makeLadder } from './plus-minus.js?v=7e92ba05';
 
 const ladder = makeLadder('add');
 export const kinds = ladder.kinds;

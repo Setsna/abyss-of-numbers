@@ -4,8 +4,8 @@
 // (Frage oben, `task.display` als große Zeile).
 // Seit Etappe 4 mehrschrittig (Kette, Mauer, Zuordnen): Punkte zeigen den Fortschritt, nach einem
 // freien Fehlversuch bleibt der falsche Knopf gesperrt und ein Satz nennt die übrigen Versuche.
-import { renderNumberLine } from './number-line.js?v=e7614eb2';
-import { renderNumberWall } from './number-wall.js?v=e7614eb2';
+import { renderNumberLine } from './number-line.js?v=7e92ba05';
+import { renderNumberWall } from './number-wall.js?v=7e92ba05';
 // Seit 24.11.2026: nach einem Fehler bleibt die richtige Antwort stehen und muss angetippt werden (solution-tap.js)
 
 const BUBBLE_HTML = `

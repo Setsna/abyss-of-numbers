@@ -5,32 +5,32 @@
 // Etappe 10 (D37): Vor dem Spiel meldet sich das Kind mit seinem Code an (platform/account.js); der Spielstand
 // liegt dann im Konto und wird mit Firebase abgeglichen. Auf localhost ohne Firebase-Attrappe läuft das Spiel
 // wie bisher ohne Anmeldung nur im Browser (für Testkämpfe, Klick-Testspieler und Audit-Werkzeuge).
-import { loadConfig, browserFetchJson } from './platform/config-loader.js?v=e7614eb2';
-import { createStorage, loadVerdict, STORAGE_KEY } from './platform/storage.js?v=e7614eb2';
-import { createAccount, accountBackend } from './platform/account.js?v=e7614eb2';
-import { FIREBASE } from './platform/firebase-config.js?v=e7614eb2';
-import { createAudio } from './platform/audio.js?v=e7614eb2';
-import { validateConfig } from './engine/config/validate.js?v=e7614eb2';
-import { createSave } from './engine/save/save.js?v=e7614eb2';
-import { createGame } from './engine/game.js?v=e7614eb2';
-import { setTexts, t } from './ui/text.js?v=e7614eb2';
-import { setManifest } from './ui/assets.js?v=e7614eb2';
-import { isLocalHost } from './ui/app.js?v=e7614eb2';
-import { mountCombat } from './ui/screens/combat.js?v=e7614eb2';
-import { mountReward } from './ui/screens/reward.js?v=e7614eb2';
-import { mountShop } from './ui/screens/shop.js?v=e7614eb2';
-import { mountEvent } from './ui/screens/event.js?v=e7614eb2';
-import { mountRiddle } from './ui/screens/riddle.js?v=e7614eb2';
-import { mountMap, mountAreaCleared } from './ui/screens/map.js?v=e7614eb2';
-import { mountBase } from './ui/screens/base.js?v=e7614eb2';
-import { mountTitle } from './ui/screens/title.js?v=e7614eb2';
-import { mountLogin, mountClosed } from './ui/screens/login.js?v=e7614eb2';
-import { mountStop } from './ui/screens/stop.js?v=e7614eb2';
-import { mountGrade } from './ui/screens/grade.js?v=e7614eb2';
-import { mountHeroCreate } from './ui/screens/hero-create.js?v=e7614eb2';
-import { mountLogbook } from './ui/screens/logbook.js?v=e7614eb2';
-import { mountAdult } from './ui/screens/adult.js?v=e7614eb2';
-import { createRng } from './engine/rng.js?v=e7614eb2';
+import { loadConfig, browserFetchJson } from './platform/config-loader.js?v=7e92ba05';
+import { createStorage, loadVerdict, STORAGE_KEY } from './platform/storage.js?v=7e92ba05';
+import { createAccount, accountBackend } from './platform/account.js?v=7e92ba05';
+import { FIREBASE } from './platform/firebase-config.js?v=7e92ba05';
+import { createAudio } from './platform/audio.js?v=7e92ba05';
+import { validateConfig } from './engine/config/validate.js?v=7e92ba05';
+import { createSave } from './engine/save/save.js?v=7e92ba05';
+import { createGame } from './engine/game.js?v=7e92ba05';
+import { setTexts, t } from './ui/text.js?v=7e92ba05';
+import { setManifest } from './ui/assets.js?v=7e92ba05';
+import { isLocalHost } from './ui/app.js?v=7e92ba05';
+import { mountCombat } from './ui/screens/combat.js?v=7e92ba05';
+import { mountReward } from './ui/screens/reward.js?v=7e92ba05';
+import { mountShop } from './ui/screens/shop.js?v=7e92ba05';
+import { mountEvent } from './ui/screens/event.js?v=7e92ba05';
+import { mountRiddle } from './ui/screens/riddle.js?v=7e92ba05';
+import { mountMap, mountAreaCleared } from './ui/screens/map.js?v=7e92ba05';
+import { mountBase } from './ui/screens/base.js?v=7e92ba05';
+import { mountTitle } from './ui/screens/title.js?v=7e92ba05';
+import { mountLogin, mountClosed } from './ui/screens/login.js?v=7e92ba05';
+import { mountStop } from './ui/screens/stop.js?v=7e92ba05';
+import { mountGrade } from './ui/screens/grade.js?v=7e92ba05';
+import { mountHeroCreate } from './ui/screens/hero-create.js?v=7e92ba05';
+import { mountLogbook } from './ui/screens/logbook.js?v=7e92ba05';
+import { mountAdult } from './ui/screens/adult.js?v=7e92ba05';
+import { createRng } from './engine/rng.js?v=7e92ba05';
 
 const app = document.getElementById('app');
 

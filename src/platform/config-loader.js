@@ -1,5 +1,5 @@
 // Lädt alle Konfigurationsdateien. fetchJson(pfad) bekommt den Pfad relativ zu game/config/.
-import { CONFIG_FILES } from '../engine/config/files.js?v=e7614eb2';
+import { CONFIG_FILES } from '../engine/config/files.js?v=7e92ba05';
 
 export async function loadConfig(fetchJson) {
   const entries = await Promise.all(

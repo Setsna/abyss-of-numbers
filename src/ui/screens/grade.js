@@ -1,5 +1,5 @@
 // Klassenstufe (Plan Etappe 7): zwei große Felder. Seit Phase 6b hat Klasse 4 eigene Aufgaben.
-import { addWorld } from '../components/world.js?v=e7614eb2';
+import { addWorld } from '../components/world.js?v=7e92ba05';
 
 export function mountGrade(root, { t, config, onChoose }) {
   root.innerHTML = `

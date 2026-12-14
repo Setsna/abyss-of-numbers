@@ -34,7 +34,12 @@
    Fehlt das Dokument oder der Eintrag, gibt es einen Fehler, dauert es zu lange oder ist kein Netz da: offen.
    Ein Kind mit testkind: true in kinder/<code> ist nie ausgesperrt. Ohne Netz auf dem Gerät weiterarbeiten
    geht weiter; geprüft wird beim nächsten Start mit Netz, nicht beim stillen Nachholen (wiederNetz).
-   Das ist eine Sperre für Kinder im Browser, kein technischer Schutz. */
+   Das ist eine Sperre für Kinder im Browser, kein technischer Schutz.
+
+   Sperre für ein einzelnes Kind (seit 14.12.2026): Steht opt.freigabe in der Liste plattformenZu in kinder/<code>,
+   ist die Plattform für dieses Kind zu, auch für ein Testkind. Ergebnis und Text sind dieselben wie bei der Klasse.
+   Das Gerät merkt sich die Sperre (Vermerk <schluessel>.k<kennung>.zu), damit sie auch ohne Netz gilt. Nur eine
+   Antwort vom Server setzt oder löscht den Vermerk. Das stille Nachholen setzt ihn, wirft aber niemanden hinaus. */
 (() => {
   'use strict';
   const LK = window.LagunenKonto = window.LagunenKonto || {};
@@ -95,6 +100,17 @@
       steht() { try { return localStorage.getItem(VERMERK) === '1'; } catch (e) { return false; } },
       setzen() { try { localStorage.setItem(VERMERK, '1'); } catch (e) { /* dann bleibt es beim Stand vor dem 21.11.2026 */ } },
       loeschen() { try { localStorage.removeItem(VERMERK); } catch (e) { /* beim nächsten Start noch einmal */ } }
+    };
+
+    /* Vermerk auf dem Gerät: Die Lehrkraft hat die Plattform für dieses Kind gesperrt. Im Namen steht die Kennung,
+       nicht der Code. Braucht S.schluesselFuer; ohne diese Funktion gilt die Sperre nur mit Netz. */
+    const kindZu = {
+      name: code => S.schluesselFuer ? `${S.schluesselFuer(code)}.zu` : null,
+      steht(code) { try { const n = this.name(code); return !!n && localStorage.getItem(n) === '1'; } catch (e) { return false; } },
+      merken(code, zu) {
+        try { const n = this.name(code); if (n) zu ? localStorage.setItem(n, '1') : localStorage.removeItem(n); }
+        catch (e) { /* dann gilt die Sperre nur mit Netz */ }
+      }
     };
 
     const LOKAL = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
@@ -212,16 +228,21 @@
     /* Wenn die Anmeldung scheitert: Liegt es am Netz und kennt das Gerät den Code, geht es auf dem Gerät weiter. */
     function ohneNetz(code, e) {
       if (e && auth && (e.kindText || !istNetzFehler(e))) auth.signOut().catch(() => {});
-      if (e && e.zu) {
+      const zu = () => {
         /* Hatte der Tab das Kind schon geöffnet: nur vergessen, wer angemeldet ist. Der Stand bleibt liegen. */
         if (S.code() === code) S.abmelden();
         bereit = false; kind = null; wartend = null; nachholen = null;
-        return { ok: false, zu: true, grund: e.kindText };
-      }
+        return { ok: false, zu: true, grund: TEXT.zu };
+      };
+      if (e && e.zu) return zu();
       if (e && e.kindText) return { ok: false, grund: e.kindText };
       if (e && !istNetzFehler(e)) {
         const c = e.code;
         return { ok: false, grund: c === 'auth/too-many-requests' ? TEXT.oft : c === 'auth/wrong-password' || c === 'auth/email-already-in-use' ? TEXT.code : TEXT.sonst };
+      }
+      if (opt.freigabe && kindZu.steht(code)) {
+        if (auth) auth.signOut().catch(() => {});
+        return zu();
       }
       if (!S.vorhanden(code)) return { ok: false, grund: TEXT.netz };
       const r = S.oeffnen(code);
@@ -258,9 +279,17 @@
         if (!snap.exists) return auth.signOut().catch(() => {}).then(() => { throw { kindText: TEXT.gesperrt }; });
         const konto = snap.data() || {};
         const name = String(konto.vorname || '').trim().slice(0, NAME_MAX) || 'Taucher';
+        const schliessen = () => auth.signOut().catch(() => {}).then(() => { throw { kindText: TEXT.zu, zu: true }; });
+        if (opt.freigabe) {
+          let zu = Array.isArray(konto.plattformenZu) && konto.plattformenZu.includes(opt.freigabe);
+          /* Aus dem Zwischenspeicher des Geräts kann die Antwort veraltet sein: Dann zählt auch der Vermerk. */
+          if (snap.metadata && snap.metadata.fromCache) zu = zu || kindZu.steht(code);
+          else kindZu.merken(code, zu);
+          if (zu && pruefen) return schliessen();
+        }
         return freigabe.then(offen => {
           if (abgemeldet()) return null;
-          if (!offen && konto.testkind !== true) return auth.signOut().catch(() => {}).then(() => { throw { kindText: TEXT.zu, zu: true }; });
+          if (!offen && konto.testkind !== true) return schliessen();
           return db.collection(opt.sammlung).doc(id).get();
         }).then(st => {
           if (abgemeldet()) return { ok: false };
